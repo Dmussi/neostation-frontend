@@ -28,12 +28,12 @@ class UpdateService {
   /// leaves pre-releases out of it, so a stable install is only ever offered
   /// a stable release.
   static const String _githubApiUrl =
-      'https://api.github.com/repos/misobadev/neostation-frontend/releases/latest';
+      'https://api.github.com/repos/Dmussi/neostation-frontend/releases/latest';
 
   /// Every recent release, pre-releases included: what a release candidate
   /// checks, so it is offered the next candidate and then the release.
   static const String _githubReleasesUrl =
-      'https://api.github.com/repos/misobadev/neostation-frontend/releases?per_page=30';
+      'https://api.github.com/repos/Dmussi/neostation-frontend/releases?per_page=30';
 
   static final _log = LoggerService.instance;
 

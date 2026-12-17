@@ -55,7 +55,7 @@ class BrandLogo extends StatelessWidget {
     // Lockup units to logical pixels.
     final unit = width / 640.3;
     return Semantics(
-      label: 'NeoStation',
+      label: 'NeoSlot',
       image: true,
       excludeSemantics: true,
       child: SizedBox(
@@ -97,7 +97,7 @@ class BrandWordmark extends StatelessWidget {
     final resolved = brightness ?? Theme.of(context).brightness;
     final lockupWidth = width / (1 - BrandLogo.wordmarkStart);
     return Semantics(
-      label: 'NeoStation',
+      label: 'NeoSlot',
       image: true,
       excludeSemantics: true,
       child: ClipRect(

@@ -1,0 +1,129 @@
+name: NeoSlot Android
+
+# NeoSlot's own build, beside NeoStation's build-and-deploy.yml (left as it
+# is, so merging NeoStation's changes stays simple). Every push to main
+# builds the Android APKs and publishes them as a NeoSlot release; other
+# branches build and keep the APKs as workflow artifacts.
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+concurrency:
+  group: neoslot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Check and build APKs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          channel: 'stable'
+          cache: true
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-neoslot-gradle-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-neoslot-gradle-
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze project
+        run: flutter analyze
+
+      # flutter test builds native assets for the host (cnativeapi needs GTK 3, X11, Xi).
+      - name: Install native-asset build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang libgtk-3-dev libx11-dev libxi-dev
+
+      - name: Run tests
+        run: flutter test --exclude-tags network -j 4
+
+      - name: Create .env from secrets
+        shell: bash
+        env:
+          SCREENSCRAPER_DEV_ID: ${{ secrets.SCREENSCRAPER_DEV_ID }}
+          SCREENSCRAPER_DEV_PASSWORD: ${{ secrets.SCREENSCRAPER_DEV_PASSWORD }}
+        run: |
+          : > .env
+          [ -n "$SCREENSCRAPER_DEV_ID" ] && echo "SCREENSCRAPER_DEV_ID=$SCREENSCRAPER_DEV_ID" >> .env
+          [ -n "$SCREENSCRAPER_DEV_PASSWORD" ] && echo "SCREENSCRAPER_DEV_PASSWORD=$SCREENSCRAPER_DEV_PASSWORD" >> .env
+          echo ".env created with $(wc -l < .env) lines"
+
+      # A fixed key, so each NeoSlot build installs over the last one.
+      # Without these secrets the APKs are debug-signed and won't update an
+      # install signed differently.
+      - name: Setup Android keystore
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+            echo "Keystore decoded"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: debug signing."
+          fi
+
+      - name: Build Android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_PATH: release.jks
+        run: bash build-utils/build-android.sh
+
+      - name: Name the APKs NeoSlot
+        shell: bash
+        run: |
+          cd release
+          for f in neostation-android-*.apk; do mv "$f" "neoslot-${f#neostation-}"; done
+          ls -lh
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: neoslot-android
+          path: release/*.apk
+
+      - name: Publish NeoSlot release
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | head -1 | awk '{print $2}' | tr -d '\r')
+          TAG="neoslot-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" release/*.apk \
+            --target "$GITHUB_SHA" \
+            --title "NeoSlot build ${GITHUB_RUN_NUMBER} (${VERSION})" \
+            --notes "NeoSlot build ${GITHUB_RUN_NUMBER}, from ${GITHUB_SHA::7}. Install neoslot-android-arm64-v8a for most handhelds." \
+            --prerelease
