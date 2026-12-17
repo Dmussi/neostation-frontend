@@ -290,6 +290,14 @@ class _GameOptionsDialogState extends State<GameOptionsDialog> {
           selected: mode == 'carousel',
         ),
       ),
+      _MenuEntry.row(
+        _OptionRow(
+          id: 'view_shelf',
+          label: AppLocale.shelfView.getString(context),
+          icon: Symbols.sd_card_rounded,
+          selected: mode == 'shelf',
+        ),
+      ),
       if (mode == 'grid') ...[
         _MenuEntry.group(AppLocale.cardSizeGroup.getString(context)),
         _MenuEntry.row(
@@ -435,6 +443,8 @@ class _GameOptionsDialogState extends State<GameOptionsDialog> {
         await provider.updateGameViewMode('grid');
       case 'view_carousel':
         await provider.updateGameViewMode('carousel');
+      case 'view_shelf':
+        await provider.updateGameViewMode('shelf');
     }
 
     if (!mounted) return;

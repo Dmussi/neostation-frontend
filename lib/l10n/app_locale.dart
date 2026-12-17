@@ -792,6 +792,7 @@ mixin AppLocale {
   static const String beta = 'beta';
   static const String gridView = 'grid_view';
   static const String carouselView = 'carousel_view';
+  static const String shelfView = 'shelf_view';
   static const String listView = 'list_view';
   static const String alphabetical = 'alphabetical';
   static const String dateAdded = 'dateAdded';

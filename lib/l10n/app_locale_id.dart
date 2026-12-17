@@ -833,6 +833,7 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.gridView: 'Tampilan Kisi',
   AppLocale.listView: 'Tampilan Daftar',
   AppLocale.carouselView: 'Tampilan Karusel',
+  AppLocale.shelfView: 'Tampilan Rak',
   AppLocale.alphabetical: 'Alfabetis',
   AppLocale.dateAdded: 'Tanggal ditambahkan',
   AppLocale.sortByGameCount: 'Jumlah gim',

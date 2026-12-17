@@ -837,6 +837,7 @@ const Map<String, dynamic> appLocaleTr = {
   AppLocale.gridView: "Izgara Görünümü",
   AppLocale.listView: "Liste Görünümü",
   AppLocale.carouselView: "Karusel Görünümü",
+  AppLocale.shelfView: "Raf Görünümü",
   AppLocale.alphabetical: "Alfabetik",
   AppLocale.dateAdded: "Eklenme tarihi",
   AppLocale.sortByGameCount: "Oyun sayısı",

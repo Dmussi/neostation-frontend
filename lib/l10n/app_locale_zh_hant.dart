@@ -763,6 +763,7 @@ const Map<String, dynamic> appLocaleZhHant = {
   AppLocale.gridView: '網格檢視',
   AppLocale.listView: '列表檢視',
   AppLocale.carouselView: '輪播檢視',
+  AppLocale.shelfView: '貨架檢視',
   AppLocale.alphabetical: '按字母順序',
   AppLocale.dateAdded: '新增日期',
   AppLocale.sortByGameCount: '遊戲數量',

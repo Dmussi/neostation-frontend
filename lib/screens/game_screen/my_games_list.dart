@@ -681,7 +681,9 @@ class _SystemGamesListState extends State<SystemGamesList> {
     if (gameViewMode != _lastGameViewMode) {
       _lastGameViewMode = gameViewMode;
       try {
-        if (gameViewMode == 'grid' || gameViewMode == 'carousel') {
+        if (gameViewMode == 'grid' ||
+            gameViewMode == 'carousel' ||
+            gameViewMode == 'shelf') {
           _gamepadNav.deactivate();
         } else {
           // Options can still be open when its view-mode write completes.
@@ -1120,6 +1122,9 @@ class _SystemGamesListState extends State<SystemGamesList> {
                           } else if (configProvider.config.gameViewMode ==
                               'carousel') {
                             return _buildGamesCarousel();
+                          } else if (configProvider.config.gameViewMode ==
+                              'shelf') {
+                            return _buildGamesCarousel(cartShelf: true);
                           }
                           return _buildGamesList(
                             listSize,
@@ -1557,8 +1562,9 @@ class _SystemGamesListState extends State<SystemGamesList> {
       widget.system.folderName == 'music' ? null : _openSearchFromButton;
 
   /// Builds the game carousel view with letter-based navigation.
-  Widget _buildGamesCarousel() {
+  Widget _buildGamesCarousel({bool cartShelf = false}) {
     return GamesCarousel(
+      cartShelf: cartShelf,
       key: ValueKey('carousel_$_viewStructureSignature'),
       navLayerId: _carouselLayerId,
       system: widget.system,

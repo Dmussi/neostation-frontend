@@ -20,6 +20,7 @@ import 'package:neostation/utils/letter_bar.dart';
 import 'package:neostation/utils/letter_jump.dart';
 import 'package:neostation/providers/collections_provider.dart';
 import 'package:neostation/widgets/achievements_badge.dart';
+import 'package:neostation/widgets/cart_card.dart';
 import 'package:neostation/widgets/collection_badge.dart';
 import 'package:neostation/widgets/native_carousel.dart';
 import 'package:neostation/utils/performance_mode.dart';
@@ -105,6 +106,11 @@ class GamesCarousel extends StatefulWidget {
   /// unregister the bottom copy's layer instead of its own.
   final String navLayerId;
 
+  /// NeoSlot's Shelf view: each game drawn as its system's cartridge
+  /// (CartCard) instead of a box or fanart card. Systems with no cart keep
+  /// the box card.
+  final bool cartShelf;
+
   const GamesCarousel({
     super.key,
     required this.system,
@@ -130,6 +136,7 @@ class GamesCarousel extends StatefulWidget {
     this.selectedItemKey,
     this.isSecondaryScreenActive = false,
     this.navLayerId = 'games_carousel',
+    this.cartShelf = false,
   });
 
   @override
@@ -1311,6 +1318,58 @@ class _GamesCarouselState extends State<GamesCarousel> {
     );
   }
 
+  /// The Shelf view's card: the game as its system's cartridge, with the
+  /// same favourite heart and scrape progress as the box card. A system
+  /// with no cart falls back to the box card.
+  Widget _buildShelfCard(
+    GameModel game,
+    bool isSelected, {
+    GlobalKey? anchorKey,
+  }) {
+    final shell = CartShell.forSystem(_folderForGame(game));
+    if (shell == null) {
+      return _buildBoxCard(game, isSelected, anchorKey: anchorKey);
+    }
+    final boxPath = _resolveImagePath(game, 'box2d');
+    final title = game.name.isNotEmpty ? game.name : game.romname;
+    return Padding(
+      padding: EdgeInsets.all(6.r),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          CartCard(
+            shell: shell,
+            title: title,
+            artPath: boxPath.isEmpty ? null : boxPath,
+            selected: isSelected,
+            cacheWidth: performanceCacheWidth(
+              640,
+              performanceMode: _performanceMode,
+            ),
+          ),
+          if (game.isFavorite == true)
+            Positioned(
+              top: 4.r,
+              right: 4.r,
+              child: Icon(
+                Symbols.favorite_rounded,
+                size: 22.r,
+                color: Colors.redAccent,
+              ),
+            ),
+          if (widget.scrapingGameRomnames.contains(game.romname))
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: _buildScrapeProgress(game),
+            ),
+          _menuAnchorBox(anchorKey),
+        ],
+      ),
+    );
+  }
+
   Widget _buildBoxFallback(GameModel game, ThemeData theme) {
     return _buildFallbackCard(game, theme);
   }
@@ -1462,7 +1521,15 @@ class _GamesCarouselState extends State<GamesCarousel> {
                             _carouselKey.currentState?.animateToPage(index);
                           }
                         },
-                        child: isFanart
+                        child: widget.cartShelf
+                            ? _buildShelfCard(
+                                game,
+                                isCentred,
+                                anchorKey: isCentred
+                                    ? widget.selectedItemKey
+                                    : null,
+                              )
+                            : isFanart
                             ? _withMenuAnchor(
                                 _buildFanartCard(game, isCentred),
                                 isCentred,

@@ -124,6 +124,7 @@ flutter:
     - assets/data/
     - assets/systems/
     - assets/sounds/
+    - assets/carts/
   shaders:
     - assets/shaders/gooey_selector.frag
     - assets/shaders/stripes.frag

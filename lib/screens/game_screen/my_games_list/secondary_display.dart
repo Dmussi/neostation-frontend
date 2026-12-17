@@ -399,7 +399,8 @@ extension _SecondaryDisplay on _SystemGamesListState {
     if (!mounted ||
         SystemFolderNames.isAggregate(widget.system.folderName) ||
         (widget.system.folderName != 'music' &&
-            _configProvider.config.gameViewMode == 'carousel')) {
+            (_configProvider.config.gameViewMode == 'carousel' ||
+                _configProvider.config.gameViewMode == 'shelf'))) {
       return;
     }
 

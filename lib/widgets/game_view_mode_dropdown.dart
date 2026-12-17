@@ -72,6 +72,8 @@ class GameViewModeDropdownState extends State<GameViewModeDropdown> {
         await configProvider.updateGameViewMode('grid');
       } else if (result == 'view_carousel') {
         await configProvider.updateGameViewMode('carousel');
+      } else if (result == 'view_shelf') {
+        await configProvider.updateGameViewMode('shelf');
       } else if (result.startsWith('card_size_')) {
         final newSize = result.substring('card_size_'.length);
         await configProvider.updateGameGridColumns(newSize);
@@ -148,7 +150,9 @@ class _GameViewModeOverlayState extends State<GameViewModeOverlay> {
     final listSizeIdx = _listSizes.indexOf(config.gameListSize);
     _listSizeIndex = listSizeIdx >= 0 ? listSizeIdx : 0;
 
-    if (config.gameViewMode == 'carousel') {
+    if (config.gameViewMode == 'shelf') {
+      _selectedIndex = 3;
+    } else if (config.gameViewMode == 'carousel') {
       _selectedIndex = 2;
     } else if (config.gameViewMode == 'grid') {
       _selectedIndex = 1;
@@ -340,6 +344,12 @@ class _GameViewModeOverlayState extends State<GameViewModeOverlay> {
         'view_carousel',
         AppLocale.carouselView.getString(context),
         Symbols.view_carousel_rounded,
+        group: AppLocale.viewModeGroup.getString(context),
+      ),
+      _DropdownOption(
+        'view_shelf',
+        AppLocale.shelfView.getString(context),
+        Symbols.sd_card_rounded,
         group: AppLocale.viewModeGroup.getString(context),
       ),
     ];
@@ -614,6 +624,8 @@ class _GameViewModeOverlayState extends State<GameViewModeOverlay> {
         isSelected = config.gameViewMode == 'grid';
       } else if (opt.value == 'view_carousel') {
         isSelected = config.gameViewMode == 'carousel';
+      } else if (opt.value == 'view_shelf') {
+        isSelected = config.gameViewMode == 'shelf';
       }
 
       final bool itemIsFocused = i == _selectedIndex;

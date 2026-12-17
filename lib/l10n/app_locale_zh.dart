@@ -763,6 +763,7 @@ const Map<String, dynamic> appLocaleZh = {
   AppLocale.gridView: '网格视图',
   AppLocale.listView: '列表视图',
   AppLocale.carouselView: '轮播视图',
+  AppLocale.shelfView: '货架视图',
   AppLocale.alphabetical: '按字母顺序',
   AppLocale.dateAdded: '添加日期',
   AppLocale.sortByGameCount: '游戏数量',

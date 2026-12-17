@@ -838,6 +838,7 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.gridView: 'Плитка',
   AppLocale.listView: 'Список',
   AppLocale.carouselView: 'Карусель',
+  AppLocale.shelfView: 'Полка',
   AppLocale.alphabetical: 'По алфавиту',
   AppLocale.dateAdded: 'Дата добавления',
   AppLocale.sortByGameCount: 'Количество игр',

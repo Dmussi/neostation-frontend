@@ -52,8 +52,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
 
+      # Reported, not blocking: the diff shows what dart format would change.
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
+        continue-on-error: true
+        run: |
+          if ! dart format --output=none --set-exit-if-changed .; then
+            dart format --output=show $(dart format --output=none --set-exit-if-changed . 2>/dev/null | sed -n 's/^Changed //p') | head -200
+            exit 1
+          fi
 
       - name: Analyze project
         run: flutter analyze

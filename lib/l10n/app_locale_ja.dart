@@ -777,6 +777,7 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.gridView: 'グリッド表示',
   AppLocale.listView: 'リスト表示',
   AppLocale.carouselView: 'カルーセル表示',
+  AppLocale.shelfView: '棚表示',
   AppLocale.alphabetical: 'アルファベット順',
   AppLocale.dateAdded: '追加日',
   AppLocale.sortByGameCount: 'ゲーム数',

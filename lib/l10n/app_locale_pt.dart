@@ -846,6 +846,7 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.gridView: 'Visualização em Grade',
   AppLocale.listView: 'Visualização em Lista',
   AppLocale.carouselView: 'Visualização em Carrossel',
+  AppLocale.shelfView: 'Visualização em Prateleira',
   AppLocale.alphabetical: 'Alfabética',
   AppLocale.dateAdded: 'Data de adição',
   AppLocale.sortByGameCount: 'Número de jogos',
