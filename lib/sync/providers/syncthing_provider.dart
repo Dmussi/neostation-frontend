@@ -96,8 +96,7 @@ class SyncthingSyncProvider extends ISyncProvider with ChangeNotifier {
         if (map is Map) {
           _records = {
             for (final entry in map.entries)
-              if (SyncthingRecord.fromJson(entry.value) case final record?)
-                entry.key.toString(): record,
+              entry.key.toString(): ?SyncthingRecord.fromJson(entry.value),
           };
         }
       } on FormatException {
