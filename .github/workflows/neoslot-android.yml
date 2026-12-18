@@ -57,7 +57,9 @@ jobs:
         continue-on-error: true
         run: |
           if ! dart format --output=none --set-exit-if-changed .; then
-            dart format --output=show $(dart format --output=none --set-exit-if-changed . 2>/dev/null | sed -n 's/^Changed //p') | head -200
+            dart format . > /dev/null
+            git diff
+            git checkout -- .
             exit 1
           fi
 
