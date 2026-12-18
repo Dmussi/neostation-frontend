@@ -5,9 +5,9 @@ import '../../providers/romm_provider.dart';
 import '../../sync/providers/romm_provider.dart';
 import '../../sync/sync_manager.dart';
 import '../app_screen.dart';
-import '../neo_sync_screen/login_screen/neo_sync_content.dart';
 import '../romm_screen/romm_connect_content.dart';
 import 'romm_saves_content.dart';
+import 'syncthing_content.dart';
 
 /// Keeps the tab's identity stable while following the persisted save provider.
 /// Connection failures stay in RomM so they cannot silently switch save owners.
@@ -20,7 +20,7 @@ class SavesTab extends StatelessWidget {
       (manager) => manager.activeProviderId,
     );
     if (providerId != RomMSyncProvider.kProviderId) {
-      return const NeoSyncContent();
+      return const SyncthingContent(onBack: _toSystems);
     }
     final session = context.select<RommProvider, int?>(
       (p) => p.isConnected ? p.service.session : null,

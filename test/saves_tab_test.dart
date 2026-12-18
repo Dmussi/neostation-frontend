@@ -14,7 +14,7 @@ import 'package:neostation/providers/neo_sync_provider.dart';
 import 'package:neostation/providers/romm_provider.dart';
 import 'package:neostation/providers/sqlite_config_provider.dart';
 import 'package:neostation/data/datasources/sqlite_service.dart';
-import 'package:neostation/screens/neo_sync_screen/login_screen/neo_sync_content.dart';
+import 'package:neostation/screens/saves_screen/syncthing_content.dart';
 import 'package:neostation/screens/romm_screen/romm_connect_content.dart';
 import 'package:neostation/screens/saves_screen/romm_save_artwork.dart';
 import 'package:neostation/screens/saves_screen/romm_saves_content.dart';
@@ -295,18 +295,18 @@ void main() {
     'defaults to NeoSync, follows RomM selection, and switches back',
     (tester) async {
       await pumpTab(tester);
-      expect(find.byType(NeoSyncContent), findsOneWidget);
+      expect(find.byType(SyncthingContent), findsOneWidget);
       expect(connection.inventory.calls, 0);
       await manager.setActive('romm', persist: (_) async {});
       await tester.pumpAndSettle();
       expect(find.byType(RommSavesContent), findsOneWidget);
-      expect(find.byType(NeoSyncContent), findsNothing);
+      expect(find.byType(SyncthingContent), findsNothing);
       expect(find.text('Game.srm'), findsOneWidget);
       expect(find.text('Game.state'), findsOneWidget);
       expect(romm.calls, 0);
       await manager.setActive('neosync', persist: (_) async {});
       await tester.pumpAndSettle();
-      expect(find.byType(NeoSyncContent), findsOneWidget);
+      expect(find.byType(SyncthingContent), findsOneWidget);
       expect(find.byType(RommSavesContent), findsNothing);
       expect(tester.takeException(), isNull);
     },
@@ -319,7 +319,7 @@ void main() {
     connection.connected = false;
     await pumpTab(tester);
     expect(find.byType(RommConnectContent), findsOneWidget);
-    expect(find.byType(NeoSyncContent), findsNothing);
+    expect(find.byType(SyncthingContent), findsNothing);
     expect(connection.inventory.calls, 0);
     expect(
       tester.widget<RommConnectContent>(find.byType(RommConnectContent)).onBack,
@@ -436,7 +436,7 @@ void main() {
         await press(tester, LogicalKeyboardKey.arrowDown);
         await press(tester, LogicalKeyboardKey.enter);
         expect(manager.activeProviderId, 'neosync');
-        expect(find.byType(NeoSyncContent), findsOneWidget);
+        expect(find.byType(SyncthingContent), findsOneWidget);
         expect(find.byType(RommConnectContent), findsNothing);
         expect(tester.takeException(), isNull);
       });
@@ -470,7 +470,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(manager.activeProviderId, 'neosync');
-      expect(find.byType(NeoSyncContent), findsOneWidget);
+      expect(find.byType(SyncthingContent), findsOneWidget);
       // Stored, so the next launch starts on NeoSync too.
       final db = await SqliteService.getDatabase();
       final rows = await db.rawQuery(

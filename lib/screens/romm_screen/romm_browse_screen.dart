@@ -18,7 +18,7 @@ import '../../services/game_service.dart';
 import '../../services/logger_service.dart';
 import '../../services/romm_service.dart';
 import '../../services/sfx_service.dart';
-import '../../sync/providers/neo_sync_adapter.dart';
+import '../../sync/providers/syncthing_provider.dart';
 import '../../sync/providers/romm_provider.dart';
 import '../../sync/sync_manager.dart';
 import '../../utils/debounced_search.dart';
@@ -1428,7 +1428,7 @@ class _RommBrowseScreenState extends State<RommBrowseScreen> {
         .read<SqliteConfigProvider>()
         .updateActiveSyncProvider;
     final target = _isSaveSyncActive
-        ? NeoSyncAdapter.kProviderId
+        ? SyncthingSyncProvider.kProviderId
         : RomMSyncProvider.kProviderId;
     await SyncManager.instance.setActive(target, persist: persist);
     if (!mounted) return;

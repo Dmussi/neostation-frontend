@@ -11,9 +11,8 @@ import '../../l10n/app_locale.dart';
 import '../../providers/romm_provider.dart';
 import '../../providers/sqlite_config_provider.dart';
 import '../../services/game_service.dart' show GamepadNavigationManager;
-import '../../services/neosync/auth_service.dart';
 import '../../services/romm_service.dart' show RommException, RommFailure;
-import '../../sync/providers/neo_sync_adapter.dart';
+import '../../sync/providers/syncthing_provider.dart';
 import '../../sync/providers/romm_provider.dart';
 import '../../sync/sync_manager.dart';
 import '../../utils/gamepad_nav.dart';
@@ -291,7 +290,12 @@ class _RommConnectContentState extends State<RommConnectContent>
     setState(() => _busy = true);
     final provider = context.read<RommProvider>();
     // Both captured before the await: the context can't be read across the gap.
-    final neoSyncLoggedIn = context.read<AuthService>().isLoggedIn;
+    // NeoSlot: Syncthing with a folder chosen is save sync the user set up.
+    final syncthingInUse =
+        SyncManager.instance
+            .provider(SyncthingSyncProvider.kProviderId)
+            ?.isAuthenticated ??
+        false;
     final persist = context
         .read<SqliteConfigProvider>()
         .updateActiveSyncProvider;
@@ -310,12 +314,10 @@ class _RommConnectContentState extends State<RommConnectContent>
         type: NotificationType.error,
       );
     } else {
-      // Adopt save sync only when NeoSync isn't signed in. Save sync is one
-      // provider at a time, so switching unconditionally would quietly move it
-      // off a NeoSync account the user is still using. With NeoSync logged out
-      // there is nothing to take away, and leaving it pointed there means a
-      // freshly connected server syncs nowhere at all.
-      if (!neoSyncLoggedIn && !_isSaveSyncActive) {
+      // Adopt save sync only when Syncthing has no folder yet. Save sync is
+      // one provider at a time, so switching unconditionally would quietly
+      // move it off a Syncthing folder the user is still using.
+      if (!syncthingInUse && !_isSaveSyncActive) {
         await SyncManager.instance.setActive(
           RomMSyncProvider.kProviderId,
           persist: persist,
@@ -364,7 +366,7 @@ class _RommConnectContentState extends State<RommConnectContent>
         .read<SqliteConfigProvider>()
         .updateActiveSyncProvider;
     final target = _isSaveSyncActive
-        ? NeoSyncAdapter.kProviderId
+        ? SyncthingSyncProvider.kProviderId
         : RomMSyncProvider.kProviderId;
     await SyncManager.instance.setActive(target, persist: persist);
     if (!mounted) return;

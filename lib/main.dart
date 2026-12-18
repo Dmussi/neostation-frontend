@@ -26,7 +26,7 @@ import 'package:neostation/sync/sync_manager.dart';
 import 'package:neostation/repositories/open_game_repository.dart';
 import 'package:neostation/services/android_service.dart';
 import 'package:neostation/services/game/game_session_manager.dart';
-import 'package:neostation/sync/providers/neo_sync_adapter.dart';
+import 'package:neostation/sync/providers/syncthing_provider.dart';
 import 'package:neostation/sync/providers/romm_provider.dart';
 import 'package:neostation/services/notification_service.dart';
 import 'package:neostation/services/game_service.dart';
@@ -506,8 +506,12 @@ void main() async {
     neoSyncProvider.setAuthService(authService);
   });
 
-  final neoSyncAdapter = NeoSyncAdapter(neoSyncProvider);
-  SyncManager.instance.register(neoSyncAdapter);
+  // NeoSlot syncs saves through Syncthing instead of NeoSync: NeoSync's
+  // provider stays (its save locator finds each game's saves) but is not
+  // registered for save sync.
+  final syncthingProvider = SyncthingSyncProvider(neoSyncProvider);
+  SyncManager.instance.register(syncthingProvider);
+  await syncthingProvider.initialize();
 
   // Nothing reads ScreenScraper credentials on launch, so a legacy base64
   // password would sit in the database until the user next scraped. Sweep it
@@ -576,8 +580,12 @@ void main() async {
   );
 
   // Restore the user's chosen provider only after both are registered.
+  // A NeoSync choice from before NeoSlot becomes Syncthing.
+  final savedSyncProvider = sqliteConfigProvider.config.activeSyncProvider;
   SyncManager.instance.restoreActive(
-    sqliteConfigProvider.config.activeSyncProvider,
+    savedSyncProvider == NeoSyncProvider.kSyncProviderId
+        ? SyncthingSyncProvider.kProviderId
+        : savedSyncProvider,
   );
 
   // A save an emulator wrote back over a launch's download while NeoStation
