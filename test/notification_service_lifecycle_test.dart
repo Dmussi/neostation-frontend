@@ -93,11 +93,13 @@ void main() {
     romm = _Sync('romm');
     SyncManager.instance.register(neoSync);
     SyncManager.instance.register(romm);
+    // NeoSlot defaults to Syncthing; these tests are about NeoSync's socket.
+    SyncManager.instance.restoreActive(NeoSyncAdapter.kProviderId);
   });
 
   tearDown(() {
     // The manager is a singleton; leaving these registered leaks into later
-    // tests. Unregistering the active provider falls back to NeoSync.
+    // tests. Unregistering the active provider falls back to Syncthing.
     SyncManager.instance.unregister('romm');
     SyncManager.instance.unregister(NeoSyncAdapter.kProviderId);
     CredentialStore.debugReset();
