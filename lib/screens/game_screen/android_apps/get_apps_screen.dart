@@ -136,8 +136,9 @@ class _GetAppsScreenState extends State<GetAppsScreen>
   Future<void> _refreshInstalled() async {
     await _store.noteInstalls();
     for (final app in _store.apps) {
-      if (app.id.isNotEmpty)
+      if (app.id.isNotEmpty) {
         _installed[app.id] = await _store.installed(app.id);
+      }
     }
     if (mounted) setState(() {});
   }
@@ -253,8 +254,9 @@ class _GetAppsScreenState extends State<GetAppsScreen>
         }
       case _Mode.lists:
         final rows = _listsRows;
-        if (_listsFocus < rows.length)
+        if (_listsFocus < rows.length) {
           unawaited(_runListsRow(rows[_listsFocus]));
+        }
     }
   }
 
