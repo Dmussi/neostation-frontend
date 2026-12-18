@@ -43,10 +43,7 @@ void main() {
       expect(app.id, 'com.retroarch.aarch64');
       expect(app.kind, 'HTML');
       expect(
-        AppSources.version(
-          app,
-          'https://x/2026-12-01-RetroArch_aarch64.apk',
-        ),
+        AppSources.version(app, 'https://x/2026-12-01-RetroArch_aarch64.apk'),
         '2026-12-01',
       );
     });
@@ -85,10 +82,7 @@ void main() {
     expect(AppSources.pickApk(files, abis: ['arm64-v8a']), 'v8');
     expect(AppSources.pickApk(files, abis: ['x86_64']), 'all');
     expect(AppSources.pickApk(files, filter: 'universal'), 'all');
-    expect(
-      AppSources.pickApk(files, filter: 'arm', invert: true),
-      'all',
-    );
+    expect(AppSources.pickApk(files, filter: 'arm', invert: true), 'all');
     expect(AppSources.pickApk(const [('a.zip', 'z')]), isNull);
   });
 
@@ -107,10 +101,11 @@ void main() {
   });
 
   test('order sorts numbers naturally, newest last', () {
-    expect(
-      AppSources.order(['v1.10.apk', 'v1.9.apk', 'v1.2.apk']),
-      ['v1.2.apk', 'v1.9.apk', 'v1.10.apk'],
-    );
+    expect(AppSources.order(['v1.10.apk', 'v1.9.apk', 'v1.2.apk']), [
+      'v1.2.apk',
+      'v1.9.apk',
+      'v1.10.apk',
+    ]);
   });
 
   test('newer compares version numbers in turn', () {

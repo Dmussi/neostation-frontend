@@ -156,9 +156,8 @@ abstract final class AppSources {
         ? text
         : 'https://$text';
     if (!url.startsWith('https://')) return null;
-    final m = RegExp(
-      r'^https://github\.com/([^/]+)/([^/]+)/blob/(.+)$',
-    ).firstMatch(url);
+    final m = RegExp(r'^https://github\.com/([^/]+)/([^/]+)/blob/(.+)$')
+        .firstMatch(url);
     final fixed = m != null
         ? 'https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}'
         : url;
@@ -279,7 +278,7 @@ abstract final class AppSources {
     final headers = <(String, String)>[
       if (s['requestHeader'] is List)
         for (final h in (s['requestHeader'] as List).whereType<Map>())
-          if (_header(_str(h['requestHeader'])) case final pair?) pair,
+          ?_header(_str(h['requestHeader'])),
     ];
     final name = _str(o['name']).isNotEmpty
         ? _str(o['name'])
@@ -383,12 +382,10 @@ abstract final class AppSources {
     if (m == null) return null;
     final match = m;
     final template = app.matchGroup.isEmpty ? r'$0' : app.matchGroup;
-    final out = template
-        .replaceAllMapped(RegExp(r'\$(\d+)'), (g) {
-          final i = int.parse(g[1]!);
-          return i <= match.groupCount ? (match.group(i) ?? '') : '';
-        })
-        .trim();
+    final out = template.replaceAllMapped(RegExp(r'\$(\d+)'), (g) {
+      final i = int.parse(g[1]!);
+      return i <= match.groupCount ? (match.group(i) ?? '') : '';
+    }).trim();
     return out.isEmpty ? null : out;
   }
 
@@ -438,9 +435,8 @@ abstract final class AppSources {
     bool skip = false,
   }) {
     if (skip) return reverse ? links.reversed.toList() : links;
-    String key(String s) => lastSegment
-        ? s.replaceFirst(RegExp(r'/+$'), '').split('/').last
-        : s;
+    String key(String s) =>
+        lastSegment ? s.replaceFirst(RegExp(r'/+$'), '').split('/').last : s;
     final sorted = [...links]..sort((a, b) => _natural(key(a), key(b)));
     return reverse ? sorted.reversed.toList() : sorted;
   }

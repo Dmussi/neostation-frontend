@@ -36,9 +36,9 @@ enum _ListsAction { remove, add, pack }
 class GetAppsScreen extends StatefulWidget {
   const GetAppsScreen({super.key});
 
-  static Future<void> open(BuildContext context) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => const GetAppsScreen()));
+  static Future<void> open(BuildContext context) =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const GetAppsScreen()));
 
   @override
   State<GetAppsScreen> createState() => _GetAppsScreenState();
@@ -136,7 +136,8 @@ class _GetAppsScreenState extends State<GetAppsScreen>
   Future<void> _refreshInstalled() async {
     await _store.noteInstalls();
     for (final app in _store.apps) {
-      if (app.id.isNotEmpty) _installed[app.id] = await _store.installed(app.id);
+      if (app.id.isNotEmpty)
+        _installed[app.id] = await _store.installed(app.id);
     }
     if (mounted) setState(() {});
   }
@@ -252,7 +253,8 @@ class _GetAppsScreenState extends State<GetAppsScreen>
         }
       case _Mode.lists:
         final rows = _listsRows;
-        if (_listsFocus < rows.length) unawaited(_runListsRow(rows[_listsFocus]));
+        if (_listsFocus < rows.length)
+          unawaited(_runListsRow(rows[_listsFocus]));
     }
   }
 
@@ -345,7 +347,9 @@ class _GetAppsScreenState extends State<GetAppsScreen>
 
   IconData _actionIcon(_AppAction action) => switch (action) {
     _AppAction.download =>
-      _ready != null ? Symbols.install_mobile_rounded : Symbols.download_rounded,
+      _ready != null
+          ? Symbols.install_mobile_rounded
+          : Symbols.download_rounded,
     _AppAction.open => Symbols.play_arrow_rounded,
     _AppAction.page => Symbols.open_in_new_rounded,
     _AppAction.remove => Symbols.delete_rounded,
@@ -364,7 +368,10 @@ class _GetAppsScreenState extends State<GetAppsScreen>
       case _AppAction.page:
         final page = _release?.page ?? app.url;
         if (page.startsWith('https://')) {
-          await launchUrl(Uri.parse(page), mode: LaunchMode.externalApplication);
+          await launchUrl(
+            Uri.parse(page),
+            mode: LaunchMode.externalApplication,
+          );
         }
       case _AppAction.remove:
         await _store.removeCustom(app);
@@ -434,7 +441,9 @@ class _GetAppsScreenState extends State<GetAppsScreen>
       ApkProblem.signer => AppLocale.getAppsProblemSigner,
       ApkProblem.wrongPackage => AppLocale.getAppsProblemWrong,
     };
-    return key.getString(context).replaceFirst('{package}', e.packageName ?? '');
+    return key
+        .getString(context)
+        .replaceFirst('{package}', e.packageName ?? '');
   }
 
   Future<void> _install() async {
@@ -726,7 +735,7 @@ class _GetAppsScreenState extends State<GetAppsScreen>
     final shown = _shown;
     final failed = _store.failedLists.length;
     final note = [
-      if (_listNote != null) _listNote!,
+      ?_listNote,
       if (failed > 0)
         AppLocale.getAppsListsFailed
             .getString(context)
@@ -746,7 +755,10 @@ class _GetAppsScreenState extends State<GetAppsScreen>
           ),
         ),
         if (note.isNotEmpty)
-          Text(note, style: TextStyle(fontSize: 11.r, color: scheme.error)),
+          Text(
+            note,
+            style: TextStyle(fontSize: 11.r, color: scheme.error),
+          ),
         SizedBox(height: 6.r),
         Expanded(
           child: shown.isEmpty
@@ -866,7 +878,8 @@ class _GetAppsScreenState extends State<GetAppsScreen>
     final scheme = Theme.of(context).colorScheme;
     final shown = _shown;
     final app =
-        _app ?? (_focus < shown.length && shown.isNotEmpty ? shown[_focus] : null);
+        _app ??
+        (_focus < shown.length && shown.isNotEmpty ? shown[_focus] : null);
     if (app == null) return const SizedBox.shrink();
     final have = _installed[app.id];
     final release = _app == null ? null : _release;
@@ -1057,8 +1070,8 @@ class _GetAppsScreenState extends State<GetAppsScreen>
                   _ListsAction.add => AppLocale.getAppsAddList.getString(
                     context,
                   ),
-                  _ListsAction.pack => AppLocale.getAppsAddEmulationPack
-                      .getString(context),
+                  _ListsAction.pack =>
+                    AppLocale.getAppsAddEmulationPack.getString(context),
                 },
                 selected: i == _listsFocus,
                 onTap: () {

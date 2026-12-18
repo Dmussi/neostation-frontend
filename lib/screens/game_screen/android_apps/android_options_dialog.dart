@@ -21,6 +21,7 @@ import 'package:neostation/widgets/custom_notification.dart';
 import 'package:neostation/widgets/neo_glass.dart';
 import 'package:provider/provider.dart';
 import 'package:neostation/utils/grid_sizes.dart';
+
 import 'get_apps_screen.dart';
 
 const List<String> _sizes = GridSizes.values;

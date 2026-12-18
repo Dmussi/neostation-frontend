@@ -111,7 +111,10 @@ class AppStore {
     try {
       final list = jsonDecode(raw);
       if (list is List) {
-        return list.whereType<Map>().map((m) => m.cast<String, dynamic>()).toList();
+        return list
+            .whereType<Map>()
+            .map((m) => m.cast<String, dynamic>())
+            .toList();
       }
     } catch (_) {}
     return [];
@@ -350,7 +353,8 @@ class AppStore {
         abis: abis,
       );
       if (apk == null && !app.trackOnly) continue;
-      final tag = r['tag_name'] is String && (r['tag_name'] as String).isNotEmpty
+      final tag =
+          r['tag_name'] is String && (r['tag_name'] as String).isNotEmpty
           ? r['tag_name'] as String
           : name;
       final htmlUrl = r['html_url'] is String ? r['html_url'] as String : page;
@@ -365,9 +369,7 @@ class AppStore {
     final base = host == 'f-droid.org'
         ? 'https://f-droid.org'
         : 'https://apt.izzysoft.de/fdroid';
-    final info = jsonDecode(
-      await fetch('$base/api/v1/packages/$id', _maxPage),
-    );
+    final info = jsonDecode(await fetch('$base/api/v1/packages/$id', _maxPage));
     if (info is! Map || info['suggestedVersionCode'] is! int) {
       throw const FormatException('No F-Droid package');
     }
@@ -408,15 +410,16 @@ class AppStore {
       app.linkFilter.isEmpty ? r'\.apk(\?|$)' : app.linkFilter,
     );
     final apkFilter = app.apkFilter.isEmpty ? null : RegExp(app.apkFilter);
-    List<String> matching(bool outsideTags) => AppSources.links(
-      text,
-      page,
-      outsideTags: outsideTags,
-    )
-        .map((l) => l.$1)
-        .where(linkFilter.hasMatch)
-        .where((l) => apkFilter == null || apkFilter.hasMatch(l) != app.invertFilter)
-        .toList();
+    List<String> matching(bool outsideTags) =>
+        AppSources.links(text, page, outsideTags: outsideTags)
+            .map((l) => l.$1)
+            .where(linkFilter.hasMatch)
+            .where(
+              (l) =>
+                  apkFilter == null ||
+                  apkFilter.hasMatch(l) != app.invertFilter,
+            )
+            .toList();
     // The page's links; when none fits, any address written on the page.
     var links = matching(app.linksOutsideTags);
     if (links.isEmpty) links = matching(true);
@@ -578,7 +581,10 @@ class AppStore {
       '${_prefix}pending_${apk.packageName}',
       release.version,
     );
-    await prefs.setInt('${_prefix}pendingcode_${apk.packageName}', apk.versionCode);
+    await prefs.setInt(
+      '${_prefix}pendingcode_${apk.packageName}',
+      apk.versionCode,
+    );
     if (app.id.isEmpty) return _learnId(app, apk.packageName);
     return app;
   }
