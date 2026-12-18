@@ -790,8 +790,7 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.syncthingLastSync: '最終同期 {time} · {count}件コピー',
   AppLocale.syncthingNeverSynced: 'まだ同期していません',
   AppLocale.syncthingFolderMissing: 'フォルダーが見つかりません。選び直してください。',
-  AppLocale.syncthingHowTo:
-      'Syncthingでこのフォルダーを他の端末と共有してください。セーブはゲーム開始前に取り込まれ、終了後に書き出されます。両方で変更された場合は新しい方が優先され、もう一方はkeptサブフォルダーに残ります。',
+  AppLocale.syncthingHowTo: 'Syncthingでこのフォルダーを他の端末と共有してください。セーブはゲーム開始前に取り込まれ、終了後に書き出されます。両方で変更された場合は新しい方が優先され、もう一方はkeptサブフォルダーに残ります。',
   AppLocale.syncthingSyncing: '同期中…',
   AppLocale.alphabetical: 'アルファベット順',
   AppLocale.dateAdded: '追加日',

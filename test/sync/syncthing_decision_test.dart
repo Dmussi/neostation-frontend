@@ -65,12 +65,7 @@ void main() {
         SyncthingAction.none,
       );
       expect(
-        decideSyncthing(
-          local: a,
-          folder: b,
-          record: record,
-          fromFolder: false,
-        ),
+        decideSyncthing(local: a, folder: b, record: record, fromFolder: false),
         SyncthingAction.none,
       );
     });

@@ -840,8 +840,7 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.carouselView: 'Карусель',
   AppLocale.shelfView: 'Полка',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro:
-      'NeoSlot хранит сохранения в папке, которую Syncthing синхронизирует между вашими устройствами. Без аккаунта.',
+  AppLocale.syncthingIntro: 'NeoSlot хранит сохранения в папке, которую Syncthing синхронизирует между вашими устройствами. Без аккаунта.',
   AppLocale.syncthingFolder: 'ПАПКА SYNCTHING',
   AppLocale.syncthingNoFolder: 'Папка не выбрана',
   AppLocale.syncthingChooseFolder: 'Выбрать папку',
@@ -852,8 +851,7 @@ const Map<String, dynamic> appLocaleRu = {
       'Последняя синхронизация {time} · скопировано {count}',
   AppLocale.syncthingNeverSynced: 'Ещё не синхронизировано',
   AppLocale.syncthingFolderMissing: 'Папка не найдена. Выберите её снова.',
-  AppLocale.syncthingHowTo:
-      'В Syncthing поделитесь этой папкой с другими устройствами. Сохранения приходят перед запуском игры и уходят после её закрытия. Если сохранение изменилось с обеих сторон, побеждает более новое, а другое остаётся в подпапке kept.',
+  AppLocale.syncthingHowTo: 'В Syncthing поделитесь этой папкой с другими устройствами. Сохранения приходят перед запуском игры и уходят после её закрытия. Если сохранение изменилось с обеих сторон, побеждает более новое, а другое остаётся в подпапке kept.',
   AppLocale.syncthingSyncing: 'Синхронизация…',
   AppLocale.alphabetical: 'По алфавиту',
   AppLocale.dateAdded: 'Дата добавления',

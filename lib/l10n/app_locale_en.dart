@@ -830,8 +830,7 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.carouselView: 'Carousel View',
   AppLocale.shelfView: 'Shelf View',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro:
-      'NeoSlot keeps your saves in a folder that Syncthing shares between your devices. No account needed.',
+  AppLocale.syncthingIntro: 'NeoSlot keeps your saves in a folder that Syncthing shares between your devices. No account needed.',
   AppLocale.syncthingFolder: 'SYNCTHING FOLDER',
   AppLocale.syncthingNoFolder: 'No folder chosen yet',
   AppLocale.syncthingChooseFolder: 'Choose folder',
@@ -842,8 +841,7 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.syncthingNeverSynced: 'Not synced yet',
   AppLocale.syncthingFolderMissing:
       'This folder can\'t be found. Choose it again.',
-  AppLocale.syncthingHowTo:
-      'In Syncthing, share this folder with your other devices. Saves come in before a game starts and go out after it closes. When a save changed on both sides, the newer one wins and the other is kept in the folder\'s kept subfolder.',
+  AppLocale.syncthingHowTo: 'In Syncthing, share this folder with your other devices. Saves come in before a game starts and go out after it closes. When a save changed on both sides, the newer one wins and the other is kept in the folder\'s kept subfolder.',
   AppLocale.syncthingSyncing: 'Syncing…',
   AppLocale.alphabetical: 'Alphabetical',
   AppLocale.dateAdded: 'Date added',

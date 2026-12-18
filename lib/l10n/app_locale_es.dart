@@ -840,8 +840,7 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.carouselView: 'Vista de carrusel',
   AppLocale.shelfView: 'Vista de estante',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro:
-      'NeoSlot guarda tus partidas en una carpeta que Syncthing comparte entre tus dispositivos. Sin cuenta.',
+  AppLocale.syncthingIntro: 'NeoSlot guarda tus partidas en una carpeta que Syncthing comparte entre tus dispositivos. Sin cuenta.',
   AppLocale.syncthingFolder: 'CARPETA DE SYNCTHING',
   AppLocale.syncthingNoFolder: 'Aún no hay carpeta',
   AppLocale.syncthingChooseFolder: 'Elegir carpeta',
@@ -853,8 +852,7 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.syncthingNeverSynced: 'Aún sin sincronizar',
   AppLocale.syncthingFolderMissing:
       'No se encuentra esta carpeta. Elígela de nuevo.',
-  AppLocale.syncthingHowTo:
-      'En Syncthing, comparte esta carpeta con tus otros dispositivos. Las partidas llegan antes de empezar un juego y salen al cerrarlo. Si una partida cambió en ambos lados, gana la más nueva y la otra se guarda en la subcarpeta kept.',
+  AppLocale.syncthingHowTo: 'En Syncthing, comparte esta carpeta con tus otros dispositivos. Las partidas llegan antes de empezar un juego y salen al cerrarlo. Si una partida cambió en ambos lados, gana la más nueva y la otra se guarda en la subcarpeta kept.',
   AppLocale.syncthingSyncing: 'Sincronizando…',
   AppLocale.alphabetical: 'Alfabético',
   AppLocale.dateAdded: 'Fecha de adición',

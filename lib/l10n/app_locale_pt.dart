@@ -848,8 +848,7 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.carouselView: 'Visualização em Carrossel',
   AppLocale.shelfView: 'Visualização em Prateleira',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro:
-      'O NeoSlot guarda seus saves numa pasta que o Syncthing compartilha entre seus aparelhos. Não precisa de conta.',
+  AppLocale.syncthingIntro: 'O NeoSlot guarda seus saves numa pasta que o Syncthing compartilha entre seus aparelhos. Não precisa de conta.',
   AppLocale.syncthingFolder: 'PASTA DO SYNCTHING',
   AppLocale.syncthingNoFolder: 'Nenhuma pasta escolhida',
   AppLocale.syncthingChooseFolder: 'Escolher pasta',
@@ -860,8 +859,7 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.syncthingNeverSynced: 'Ainda não sincronizado',
   AppLocale.syncthingFolderMissing:
       'Esta pasta não foi encontrada. Escolha de novo.',
-  AppLocale.syncthingHowTo:
-      'No Syncthing, compartilhe esta pasta com seus outros aparelhos. Os saves chegam antes de um jogo começar e saem depois que ele fecha. Quando um save muda dos dois lados, o mais novo vence e o outro fica guardado na subpasta kept.',
+  AppLocale.syncthingHowTo: 'No Syncthing, compartilhe esta pasta com seus outros aparelhos. Os saves chegam antes de um jogo começar e saem depois que ele fecha. Quando um save muda dos dois lados, o mais novo vence e o outro fica guardado na subpasta kept.',
   AppLocale.syncthingSyncing: 'Sincronizando…',
   AppLocale.alphabetical: 'Alfabética',
   AppLocale.dateAdded: 'Data de adição',
