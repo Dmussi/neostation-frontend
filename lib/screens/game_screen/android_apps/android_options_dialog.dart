@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +21,7 @@ import 'package:neostation/widgets/custom_notification.dart';
 import 'package:neostation/widgets/neo_glass.dart';
 import 'package:provider/provider.dart';
 import 'package:neostation/utils/grid_sizes.dart';
+import 'get_apps_screen.dart';
 
 const List<String> _sizes = GridSizes.values;
 
@@ -70,6 +73,7 @@ Future<void> showAndroidOptionsDialog(
 /// on every frame, so the cursor is an index into the current list.
 enum _RowKind {
   cardSize,
+  getApps,
   hideFocused,
   collection,
   newCollection,
@@ -131,6 +135,7 @@ class _AndroidOptionsDialogState extends State<AndroidOptionsDialog> {
 
   List<_PanelRow> get _rows => [
     const _PanelRow(_RowKind.cardSize),
+    if (Platform.isAndroid) const _PanelRow(_RowKind.getApps),
     if (widget.focusedApp != null) ...[
       const _PanelRow(_RowKind.hideFocused),
       for (final collection in _manualCollections)
@@ -270,6 +275,8 @@ class _AndroidOptionsDialogState extends State<AndroidOptionsDialog> {
     switch (row.kind) {
       case _RowKind.cardSize:
         break;
+      case _RowKind.getApps:
+        _openGetApps();
       case _RowKind.hideFocused:
         _hideFocusedApp();
       case _RowKind.collection:
@@ -281,6 +288,19 @@ class _AndroidOptionsDialogState extends State<AndroidOptionsDialog> {
       case _RowKind.unhideAll:
         _unhideAllApps();
     }
+  }
+
+  /// Closes the panel and opens Get Apps; the grid reloads when it closes,
+  /// since apps may have been installed there.
+  Future<void> _openGetApps() async {
+    if (_isClosing) return;
+    final navigator = Navigator.of(context);
+    final onAppsChanged = widget.onAppsChanged;
+    _close();
+    await navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const GetAppsScreen()),
+    );
+    await onAppsChanged();
   }
 
   /// Hides the app under the grid's cursor and closes the panel.
@@ -609,6 +629,18 @@ class _AndroidOptionsDialogState extends State<AndroidOptionsDialog> {
               KeyedSubtree(
                 key: key,
                 child: _buildCardSizeRow(context, selectedSize, i == _focus),
+              ),
+            );
+        case _RowKind.getApps:
+          children
+            ..add(SizedBox(height: 6.r))
+            ..add(
+              _buildActionRow(
+                context,
+                key: key,
+                index: i,
+                icon: Symbols.storefront_rounded,
+                label: AppLocale.getApps.getString(context),
               ),
             );
         case _RowKind.hideFocused:

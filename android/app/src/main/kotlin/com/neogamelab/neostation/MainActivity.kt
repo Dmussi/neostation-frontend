@@ -722,6 +722,17 @@ class MainActivity: MultiDisplayFlutterActivity(), GamepadsCompatibleActivity {
                 "startSecondaryDisplay" -> {
                     result.success(true)
                 }
+                "getAppsPackageInfo" -> {
+                    val id = call.argument<String>("packageName")
+                    if (id != null) result.success(GetAppsNative.packageInfo(this, id))
+                    else result.error("INVALID_ARGUMENTS", "Package name is required", null)
+                }
+                "getAppsApkInfo" -> {
+                    val path = call.argument<String>("filePath")
+                    if (path != null) result.success(GetAppsNative.apkInfo(this, path))
+                    else result.error("INVALID_ARGUMENTS", "File path is required", null)
+                }
+                "getAppsAbis" -> result.success(GetAppsNative.abis())
                 "installApk" -> {
                     val filePath = call.argument<String>("filePath")
                     if (filePath != null) {
