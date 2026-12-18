@@ -859,7 +859,7 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.getAppsUpdates: 'Обновления',
   AppLocale.getAppsMyApps: 'Мои приложения',
   AppLocale.getAppsLoading: 'Загрузка приложений…',
-  AppLocale.getAppsCount: 'Приложений: {count} · списков: {lists}',
+  AppLocale.getAppsCount: 'Приложений: {count} · Списков: {lists}',
   AppLocale.getAppsListsFailed: 'Не удалось загрузить списков: {count}.',
   AppLocale.getAppsEmpty: 'Здесь нет приложений',
   AppLocale.getAppsCheckUpdates: 'Проверить обновления',

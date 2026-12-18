@@ -871,9 +871,8 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.getAppsUpdates: 'Updates',
   AppLocale.getAppsMyApps: 'Meine Apps',
   AppLocale.getAppsLoading: 'Apps werden geladen…',
-  AppLocale.getAppsCount: '{count} Apps · {lists} Listen',
-  AppLocale.getAppsListsFailed:
-      '{count} Liste(n) konnten nicht geladen werden.',
+  AppLocale.getAppsCount: 'Apps: {count} · Listen: {lists}',
+  AppLocale.getAppsListsFailed: 'Nicht geladene Listen: {count}.',
   AppLocale.getAppsEmpty: 'Hier gibt es keine Apps',
   AppLocale.getAppsCheckUpdates: 'Nach Updates suchen',
   AppLocale.getAppsAddApp: 'App hinzufügen',
