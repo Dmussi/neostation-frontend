@@ -851,17 +851,21 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.carouselView: 'Karussellansicht',
   AppLocale.shelfView: 'Regalansicht',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro: 'NeoSlot hält deine Spielstände in einem Ordner, den Syncthing zwischen deinen Geräten teilt. Kein Konto nötig.',
+  AppLocale.syncthingIntro:
+      'NeoSlot hält deine Spielstände in einem Ordner, den Syncthing zwischen deinen Geräten teilt. Kein Konto nötig.',
   AppLocale.syncthingFolder: 'SYNCTHING-ORDNER',
   AppLocale.syncthingNoFolder: 'Noch kein Ordner gewählt',
   AppLocale.syncthingChooseFolder: 'Ordner wählen',
   AppLocale.syncthingSyncNow: 'Jetzt synchronisieren',
   AppLocale.syncthingOpenApp: 'Syncthing öffnen',
   AppLocale.syncthingGetApp: 'Syncthing holen',
-  AppLocale.syncthingLastSync: 'Zuletzt synchronisiert {time} · {count} kopiert',
+  AppLocale.syncthingLastSync:
+      'Zuletzt synchronisiert {time} · {count} kopiert',
   AppLocale.syncthingNeverSynced: 'Noch nicht synchronisiert',
-  AppLocale.syncthingFolderMissing: 'Dieser Ordner wurde nicht gefunden. Wähle ihn erneut.',
-  AppLocale.syncthingHowTo: 'Teile diesen Ordner in Syncthing mit deinen anderen Geräten. Spielstände kommen vor dem Start eines Spiels herein und gehen nach dem Schließen hinaus. Wurde ein Spielstand auf beiden Seiten geändert, gewinnt der neuere, der andere bleibt im Unterordner kept.',
+  AppLocale.syncthingFolderMissing:
+      'Dieser Ordner wurde nicht gefunden. Wähle ihn erneut.',
+  AppLocale.syncthingHowTo:
+      'Teile diesen Ordner in Syncthing mit deinen anderen Geräten. Spielstände kommen vor dem Start eines Spiels herein und gehen nach dem Schließen hinaus. Wurde ein Spielstand auf beiden Seiten geändert, gewinnt der neuere, der andere bleibt im Unterordner kept.',
   AppLocale.syncthingSyncing: 'Synchronisiere…',
   AppLocale.alphabetical: 'Alphabetisch',
   AppLocale.dateAdded: 'Hinzugefügt am',

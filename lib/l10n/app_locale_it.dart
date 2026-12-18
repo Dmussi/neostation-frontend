@@ -851,17 +851,20 @@ const Map<String, dynamic> appLocaleIt = {
   AppLocale.carouselView: 'Vista a Carosello',
   AppLocale.shelfView: 'Vista a Scaffale',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro: 'NeoSlot tiene i tuoi salvataggi in una cartella che Syncthing condivide tra i tuoi dispositivi. Nessun account.',
+  AppLocale.syncthingIntro:
+      'NeoSlot tiene i tuoi salvataggi in una cartella che Syncthing condivide tra i tuoi dispositivi. Nessun account.',
   AppLocale.syncthingFolder: 'CARTELLA SYNCTHING',
   AppLocale.syncthingNoFolder: 'Nessuna cartella scelta',
   AppLocale.syncthingChooseFolder: 'Scegli cartella',
   AppLocale.syncthingSyncNow: 'Sincronizza ora',
   AppLocale.syncthingOpenApp: 'Apri Syncthing',
   AppLocale.syncthingGetApp: 'Scarica Syncthing',
-  AppLocale.syncthingLastSync: 'Ultima sincronizzazione {time} · {count} copiati',
+  AppLocale.syncthingLastSync:
+      'Ultima sincronizzazione {time} · {count} copiati',
   AppLocale.syncthingNeverSynced: 'Non ancora sincronizzato',
   AppLocale.syncthingFolderMissing: 'Cartella non trovata. Sceglila di nuovo.',
-  AppLocale.syncthingHowTo: 'In Syncthing, condividi questa cartella con gli altri dispositivi. I salvataggi arrivano prima dell\'avvio di un gioco ed escono dopo la chiusura. Se un salvataggio è cambiato da entrambe le parti, vince il più recente e l\'altro resta nella sottocartella kept.',
+  AppLocale.syncthingHowTo:
+      'In Syncthing, condividi questa cartella con gli altri dispositivi. I salvataggi arrivano prima dell\'avvio di un gioco ed escono dopo la chiusura. Se un salvataggio è cambiato da entrambe le parti, vince il più recente e l\'altro resta nella sottocartella kept.',
   AppLocale.syncthingSyncing: 'Sincronizzazione…',
   AppLocale.alphabetical: 'Alfabetico',
   AppLocale.dateAdded: 'Data di aggiunta',

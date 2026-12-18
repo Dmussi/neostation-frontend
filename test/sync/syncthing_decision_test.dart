@@ -61,12 +61,7 @@ void main() {
     test('a copy the direction does not allow is left for later', () {
       const record = SyncthingRecord(a, a);
       expect(
-        decideSyncthing(
-          local: b,
-          folder: a,
-          record: record,
-          toFolder: false,
-        ),
+        decideSyncthing(local: b, folder: a, record: record, toFolder: false),
         SyncthingAction.none,
       );
       expect(

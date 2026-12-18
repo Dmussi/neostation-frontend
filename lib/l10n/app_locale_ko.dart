@@ -782,7 +782,8 @@ const Map<String, dynamic> appLocaleKo = {
   AppLocale.carouselView: '캐러셀 보기',
   AppLocale.shelfView: '선반 보기',
   AppLocale.syncthingTitle: 'Syncthing',
-  AppLocale.syncthingIntro: 'NeoSlot은 Syncthing이 기기 간에 공유하는 폴더에 세이브를 보관합니다. 계정이 필요 없습니다.',
+  AppLocale.syncthingIntro:
+      'NeoSlot은 Syncthing이 기기 간에 공유하는 폴더에 세이브를 보관합니다. 계정이 필요 없습니다.',
   AppLocale.syncthingFolder: 'SYNCTHING 폴더',
   AppLocale.syncthingNoFolder: '선택한 폴더 없음',
   AppLocale.syncthingChooseFolder: '폴더 선택',
@@ -792,7 +793,8 @@ const Map<String, dynamic> appLocaleKo = {
   AppLocale.syncthingLastSync: '마지막 동기화 {time} · {count}개 복사',
   AppLocale.syncthingNeverSynced: '아직 동기화 안 됨',
   AppLocale.syncthingFolderMissing: '폴더를 찾을 수 없습니다. 다시 선택하세요.',
-  AppLocale.syncthingHowTo: 'Syncthing에서 이 폴더를 다른 기기와 공유하세요. 세이브는 게임 시작 전에 들어오고 종료 후에 나갑니다. 양쪽에서 바뀐 경우 더 새로운 쪽이 이기고 다른 쪽은 kept 하위 폴더에 보관됩니다.',
+  AppLocale.syncthingHowTo:
+      'Syncthing에서 이 폴더를 다른 기기와 공유하세요. 세이브는 게임 시작 전에 들어오고 종료 후에 나갑니다. 양쪽에서 바뀐 경우 더 새로운 쪽이 이기고 다른 쪽은 kept 하위 폴더에 보관됩니다.',
   AppLocale.syncthingSyncing: '동기화 중…',
   AppLocale.alphabetical: '알파벳순',
   AppLocale.dateAdded: '추가된 날짜',
